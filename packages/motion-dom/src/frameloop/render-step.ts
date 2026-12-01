@@ -41,7 +41,11 @@ export function createRenderStep(runNextFrame: () => void): Step {
             runNextFrame()
         }
 
-        ;(running = callback)(latestFrameData)
+        try {
+            ;(running = callback)(latestFrameData)
+        } catch (error) {
+            reportError(error)
+        }
     }
 
     const step: Step = {
