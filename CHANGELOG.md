@@ -4,6 +4,12 @@ Motion adheres to [Semantic Versioning](http://semver.org/).
 
 Undocumented APIs should be considered internal and may change without warning.
 
+## [Unreleased]
+
+### Fixed
+
+-   `frame`: A callback that throws no longer stops the frameloop permanently. The error is reported via `reportError` and the remaining callbacks, later frames and keep-alive callbacks keep running.
+
 ## [14.14.0] 2026-11-13
 
 ### Added
